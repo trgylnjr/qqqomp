@@ -29,4 +29,4 @@ USER agent
 WORKDIR /qqqdata/workspace
 EXPOSE 7681
 
-CMD ["sh", "-c", "set -eu; mkdir -p /qqqdata/workspace; exec ttyd -p 7681 -c \"${TTYD_USER:-agent}:${TTYD_PASS:?set TTYD_PASS}\" -W -m 1 -w /qqqdata/workspace omp"]
+CMD ["sh", "-c", "set -eu; mkdir -p /qqqdata/workspace; exec ttyd -p 7681 -c \"${TTYD_USER:-agent}:${TTYD_PASS:?set TTYD_PASS}\" -W -m 1 -w /qqqdata/workspace -t 'theme={\"background\":\"#000000\"}' omp"]
