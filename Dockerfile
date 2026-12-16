@@ -26,7 +26,7 @@ RUN useradd --user-group --create-home --uid 1001 --home-dir /qqqdata --shell /b
  && chown -R agent:agent /qqqdata
 
 USER agent
-WORKDIR /qqqdata/workspace
+WORKDIR /qqqdata
 EXPOSE 7681
 
-CMD ["sh", "-c", "set -eu; mkdir -p /qqqdata/workspace; exec ttyd -p 7681 -c \"${TTYD_USER:-agent}:${TTYD_PASS:?set TTYD_PASS}\" -W -m 1 -w /qqqdata/workspace -t 'theme={\"background\":\"#000000\"}' omp"]
+CMD ["sh", "-c", "set -eu; mkdir -p /qqqdata/workspace; if [ ! -w /qqqdata/workspace ]; then rmdir /qqqdata/workspace 2>/dev/null || true; mkdir -p /qqqdata/workspace; fi; exec ttyd -p 7681 -c \"${TTYD_USER:-agent}:${TTYD_PASS:?set TTYD_PASS}\" -W -m 1 -w /qqqdata/workspace -t 'theme={\"background\":\"#000000\"}' omp"]
