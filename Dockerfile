@@ -6,7 +6,7 @@ RUN apt-get update \
  && rm -rf /var/lib/apt/lists/*
 
 RUN useradd -m -d /data/agent agent
-RUN curl -fsSL https://omp.sh/install | PI_INSTALL_DIR=/usr/local/bin sh -s -- --binary --ref v19.7.1
+RUN curl -fsSL https://omp.sh/install | PI_INSTALL_DIR=/usr/local/bin sh -s -- --binary --ref v19.8.1
 USER agent
 
 CMD ["sh","-c","if [ ! -d /data/agent ]; then mkdir -m 0750 /data/agent && cp -R /etc/skel/. /data/agent/; fi; exec sleep infinity"]
